@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.css">
+    <title>Gerenciador de QR Codes - Sistema de Malas</title>
+</head>
+<body>
+    <h1>🧳 Gerenciador de QR Codes para Malas</h1>
+
+    <div class="tab-container">
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="openTab(event, 'upload_tab')">📤 Gerar QR Code</button>
+            <button class="tab-button" onclick="openTab(event, 'mala_form_tab')">📦 Registrar Mala</button>
+            <button class="tab-button" onclick="openTab(event, 'list_tab')">📋 Meus QR Codes</button>
+            <button class="tab-button" onclick="openTab(event, 'data_tab')">📊 Informações</button>
+        </div>
+
+        <!-- Aba de Upload Excel -->
+        <div id="upload_tab" class="tab-content active">
+            <h2>Gerar Novo QR Code a Partir de Excel</h2>
+            <p>Faça upload de uma planilha Excel com os dados das malas ou outros registros.</p>
+            <form id="excelUploadForm">
+                <label for="excelFile">Selecione um arquivo Excel (.xlsx, .xls):</label><br>
+                <input type="file" id="excelFile" name="excel_file" accept=".xlsx, .xls" required><br><br>
+                <button type="submit">🚀 Gerar QR Code</button>
+            </form>
+            <p id="uploadMessage" class="message"></p>
+            
+            <div id="generatedQrCodeDetails" style="display: none;">
+                <h3>✅ QR Code Gerado Recentemente:</h3>
+                <p><strong>ID:</strong> <span id="generatedQrId"></span></p>
+                <p><strong>Arquivo:</strong> <span id="generatedQrFilename"></span></p>
+                <p><strong>Tipo:</strong> <span id="generatedQrType"></span></p>
+                <img id="generatedQrImage" src="" alt="QR Code Gerado" style="max-width: 200px; height: auto;">
+                <p>Para visualizar este e outros QR Codes, vá para a aba "Meus QR Codes".</p>
+            </div>
+        </div>
+
+        <!-- NOVA ABA: Formulário de Registro de Mala -->
+        <div id="mala_form_tab" class="tab-content">
+            <h2>📦 Registrar Mala Danificada</h2>
+            <p>Preencha os dados abaixo para gerar um QR Code com todas as informações da mala danificada.</p>
+            
+            <form id="malaRegistrationForm">
+                <fieldset>
+                    <legend>👤 Dados do Passageiro</legend>
+                    <div class="form-group">
+                        <label for="passengerName">Nome Completo: *</label>
+                        <input type="text" id="passengerName" placeholder="Ex: João da Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passengerCPF">CPF: *</label>
+                        <input type="text" id="passengerCPF" placeholder="000.000.000-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passengerPhone">Telefone:</label>
+                        <input type="tel" id="passengerPhone" placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="passengerEmail">Email:</label>
+                        <input type="email" id="passengerEmail" placeholder="exemplo@email.com">
+                    </div>
+                </fieldset>
+                
+                <fieldset>
+                    <legend>🧳 Detalhes da Mala</legend>
+                    <div class="form-group">
+                        <label for="bagNumber">Número de Identificação: *</label>
+                        <input type="text" id="bagNumber" placeholder="Ex: ML-2024-001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bagColor">Cor da Mala: *</label>
+                        <select id="bagColor" required>
+                            <option value="">Selecione a cor</option>
+                            <option value="Preta">Preta</option>
+                            <option value="Azul">Azul</option>
+                            <option value="Vermelha">Vermelha</option>
+                            <option value="Verde">Verde</option>
+                            <option value="Cinza">Cinza</option>
+                            <option value="Marrom">Marrom</option>
+                            <option value="Rosa">Rosa</option>
+                            <option value="Roxa">Roxa</option>
+                            <option value="Laranja">Laranja</option>
+                            <option value="Branca">Branca</option>
+                            <option value="Bege">Bege</option>
+                            <option value="Dourada">Dourada</option>
+                            <option value="Prateada">Prateada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bagBrand">Marca da Mala:</label>
+                        <input type="text" id="bagBrand" placeholder="Ex: Samsonite, American Tourister...">
+                    </div>
+                    <div class="form-group">
+                        <label for="bagType">Tipo de Mala:</label>
+                        <select id="bagType">
+                            <option value="">Selecione o tipo</option>
+                            <option value="Mala de mão">Mala de mão</option>
+                            <option value="Mala de bordo">Mala de bordo</option>
+                            <option value="Mala grande">Mala grande</option>
+                            <option value="Mochila">Mochila</option>
+                            <option value="Bolsa">Bolsa</option>
+                            <option value="Necessaire">Necessaire</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bagDefect">Tipo de Defeito: *</label>
+                        <select id="bagDefect" required>
+                            <option value="">Selecione o defeito</option>
+                            <option value="Alça quebrada">Alça quebrada</option>
+                            <option value="Zíper danificado">Zíper danificado</option>
+                            <option value="Rodinha quebrada">Rodinha quebrada</option>
+                            <option value="Carcaça rachada">Carcaça rachada</option>
+                            <option value="Fechadura com defeito">Fechadura com defeito</option>
+                            <option value="Alça telescópica travada">Alça telescópica travada</option>
+                            <option value="Tecido rasgado">Tecido rasgado</option>
+                            <option value="Costura solta">Costura solta</option>
+                            <option value="Manchas">Manchas</option>
+                            <option value="Perda de itens">Perda de itens</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="damageLevel">Nível do Dano:</label>
+                        <select id="damageLevel">
+                            <option value="leve">Leve</option>
+                            <option value="moderado" selected>Moderado</option>
+                            <option value="grave">Grave</option>
+                            <option value="perda_total">Perda Total</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bagObservations">Observações Adicionais:</label>
+                        <textarea id="bagObservations" rows="3" placeholder="Descreva detalhes adicionais sobre o defeito..."></textarea>
+                    </div>
+                </fieldset>
+                
+                <button type="submit" class="btn-primary">📋 Gerar QR Code da Mala</button>
+            </form>
+            
+            <div id="malaQRCodeResult" style="display:none;">
+                <h3>✅ QR Code Gerado com Sucesso!</h3>
+                <div id="malaQRCodeDetails"></div>
+                <p style="text-align: center; margin-top: 15px;">
+                    <small>✨ O QR Code contém todas as informações registradas. Escaneie para acessar os dados.</small>
+                </p>
+            </div>
+        </div>
+
+        <!-- Aba de Listagem -->
+        <div id="list_tab" class="tab-content">
+            <h2>📋 Meus QR Codes</h2>
+            <p>Lista de todos os QR Codes que você gerou:</p>
+            <div id="qrCodeList">
+                <p class="message info">Carregando seus QR Codes...</p>
+            </div>
+        </div>
+
+        <!-- Aba de Informações -->
+        <div id="data_tab" class="tab-content">
+            <h2>📊 Informações do Sistema</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>📈 Estatísticas</h3>
+                    <div id="systemStats">
+                        <p>Carregando estatísticas...</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>ℹ️ Dados do Servidor</h3>
+                    <pre id="server_data">Carregando dados do servidor...</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div id="editQrCodeModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('editQrCodeModal')">&times;</span>
+            <h2>✏️ Editar QR Code</h2>
+            <p>Editando QR Code com ID: <span id="editQrId"></span></p>
+            <textarea id="editQrData" rows="10" placeholder="Insira os novos dados para o QR Code aqui..."></textarea><br><br>
+            <button id="saveQrChangesButton" class="btn-primary">💾 Salvar Alterações</button>
+            <p id="editMessage" class="message"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

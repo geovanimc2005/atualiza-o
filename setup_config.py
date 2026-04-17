@@ -5,7 +5,6 @@ APP_CONFIG = {
     "name": "Gerenciador QR Code - Malas",
     "version": "2.0.0",
     "description": "Sistema de gerenciamento de QR Codes para rastreamento de malas danificadas",
-    "author": "Seu Nome",
     "url": "http://localhost:5000",
     "default_port": 5000,
     "database": "dados.db",
